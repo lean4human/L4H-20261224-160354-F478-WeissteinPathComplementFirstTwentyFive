@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-path complement graph",
+      "id": "path",
+      "lean_fragment": "i.val + 1 < j.val ∨ j.val + 1 < i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-path",
+      "id": "order",
+      "lean_fragment": "Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "genus",
+      "lean_fragment": "pathCoRealizes n g ∧ ∀ h : ℕ, pathCoRealizes n h → g ≤ h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "rotation",
+      "lean_fragment": "(s v).SameCycle u w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "faces",
+      "lean_fragment": "e.val = (d.val.2, s d.val.2 d.val.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "components",
+      "lean_fragment": "Nat.card (Quot (@pathCoEdge n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "isolated",
+      "lean_fragment": "Nat.card {v : Fin n // ∀ u : Fin n, ¬ pathCoEdge v u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ceil((n^2 - 9 n + 14)/12)",
+      "id": "bound",
+      "lean_fragment": "⌈(((n : ℚ) ^ 2 - 9 * n + 14) / 12)⌉",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0,0,0,0,0,1,1,2,3,3,5,6,7,9,11,13,15,17,20,23,25,28,32,35",
+      "id": "terms",
+      "lean_fragment": "0,0,0,0,0,0,1,1,2,3,3,5,6,7,9,11,13,15,17,20,23,25,28,32,35",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Known a(n)",
+      "id": "indices",
+      "lean_fragment": "k.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Known a(n)",
+      "id": "min",
+      "lean_fragment": "pathCoMinimum n (gs k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "except for n = 1, 7, 10",
+      "id": "different",
+      "lean_fragment": "(gs k : ℤ) ≠ pathCoEuler n ↔ n ∈ [1, 7, 10]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7d4152383935d4e514ef79b33204c26b542a48d4",
+  "reading": {
+    "en": {
+      "contribution": "The finite record includes the small disconnected graphs and explicitly distinguishes the numerical ceiling at order one from a valid lower bound.",
+      "credit": "Eric W. Weisstein supplied the table and its extension. He reports exact computations and the use of equality cases for cycle complements. L-sky’s work in Open Math Agents pull request 302905 establishes genus three at order ten. From order eight it attains the Euler bound for residues zero, four, five, eight and nine modulo twelve, and for orders twelve times a positive integer plus one when that integer is not divisible by three. These proofs cover exactly eleven entries of the table, at orders 8, 9, 10, 12, 13, 16, 17, 20, 21, 24 and 25.",
+      "motivation": "Where does the recorded genus first exceed the Euler estimate?",
+      "statement": "Let $G_n$ have vertices $1,\\ldots,n$, with $i$ and $j$ adjacent exactly when $|i-j|>1$. Thus $G_n$ is obtained from $K_n$ by deleting the edges of a spanning path. Write $a(n)$ for the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(1),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,0,0,1,1,2,3,3,5,6)$\n\n$(7,9,11,13,15,17,20,23,25,28,32,35)$.\n\nPut $B(n)=\\left\\lceil\\frac{n^2-9n+14}{12}\\right\\rceil$. For $1\\le n\\le25$ the values $a(n)$ and $B(n)$ differ exactly at $n=1,7,10$.",
+      "title": "The first twenty-five orientable genera of path complements"
+    },
+    "zh": {
+      "contribution": "有限记录包含小阶不连通图。一阶时只与取整表达式作数值比较，该表达式在这里不是有效下界。",
+      "credit": "Eric W. Weisstein 给出原表及其扩充，并说明部分取值来自精确计算，部分来自环补图达到下界的情形。 L-sky 在 Open Math Agents 的第 302905 号合并请求中给出了十阶亏格为三的证明。从八阶起，阶数除以十二余零、四、五、八或九时都达到欧拉下界。余一且商不是三的倍数时也达到下界。这些证明覆盖表中十一项，阶数为 8、9、10、12、13、16、17、20、21、24 和 25。",
+      "motivation": "原表中的亏格第一次超过欧拉估计值是在哪一阶？",
+      "statement": "设图 $G_n$ 的顶点为 $1,\\ldots,n$，顶点 $i,j$ 相邻当且仅当 $|i-j|>1$。这就是从完全图 $K_n$ 中删去一条经过所有顶点的路径的边后得到的图。记 $a(n)$ 为能将 $G_n$ 无交叉嵌入其中的闭连通可定向曲面的最小亏格。按行从左至右，$a(1),\\ldots,a(25)$ 的值依次为\n\n$(0,0,0,0,0,0,1,1,2,3,3,5,6)$\n\n$(7,9,11,13,15,17,20,23,25,28,32,35)$。\n\n令 $B(n)=\\left\\lceil\\frac{n^2-9n+14}{12}\\right\\rceil$。在 $1\\le n\\le25$ 中，恰有 $n=1,7,10$ 满足 $a(n)\\ne B(n)$。",
+      "title": "路径补图的前二十五个可定向亏格"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-160354-F478-WeissteinPathComplementFirstTwentyFive",
+  "review_scope": {
+    "boundary_cases": "The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+    "correspondence": {
+      "conclusion": "The whole ordered list and the exact three failures of equality in that range.",
+      "correspondence": "A zero-based label shifts both ends by one, preserving their distance. A permutation at each vertex fixes nonneighbors and puts all neighbors in one orbit, allowing a singleton. Turning from an incoming edge to its successor traces face orbits. An isolated vertex contributes one face. The adjacency quotient counts components. Summing Euler characteristics componentwise gives twice the vertex count minus the dart count plus twice the face count equal to four times the component count minus four times the total genus. The minimum requires attainment and comparison to every attainable value. The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+      "definitions": "Use the ordinary simple path on $n$ vertices. The surface is orientable, with genus $0$ for the sphere. The endpoints of the path are not joined by a further deleted edge.",
+      "hypotheses": "Orders one through twenty-five inclusive.",
+      "reviewer": "site-review-mq5wCDC4zUU6zKcjQbHWgcU6rRWYzygaIKWyxtFV14I",
+      "scope": "The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+      "source_statement": "Let $G_n$ have vertices $1,\\ldots,n$, with $i$ and $j$ adjacent exactly when $|i-j|>1$. Thus $G_n$ is obtained from $K_n$ by deleting the edges of a spanning path. Write $a(n)$ for the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(1),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,0,0,1,1,2,3,3,5,6)$\n\n$(7,9,11,13,15,17,20,23,25,28,32,35)$.\n\nPut $B(n)=\\left\\lceil\\frac{n^2-9n+14}{12}\\right\\rceil$. For $1\\le n\\le25$ the values $a(n)$ and $B(n)$ differ exactly at $n=1,7,10$."
+    },
+    "dependencies": "Finite permutations, cycle orbits, connected components, Euler characteristic and rational ceilings.",
+    "domains": "Use the ordinary simple path on $n$ vertices. The surface is orientable, with genus $0$ for the sphere. The endpoints of the path are not joined by a further deleted edge.",
+    "nonvacuity": "Order two has two isolated vertices and genus zero. At order seven the genus is one and the ceiling is zero.",
+    "preparer": "site-publication-7d4152383935d4e514ef79b33204c26b542a48d4",
+    "reviewer": "site-review-mq5wCDC4zUU6zKcjQbHWgcU6rRWYzygaIKWyxtFV14I",
+    "source_sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44",
+    "target_digest": "de2f079a16c229e894128acb4773860a1a2d1306214fd1b5d01cf6892513ea8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric W. Weisstein"
+    ],
+    "locator": "OEIS A393289, revision 27, lines 2 to 4, the twenty-five genera and the comparison with the ceiling expression",
+    "path": "README.md",
+    "prior_credit": "Eric W. Weisstein supplied the table and its extension. He reports exact computations and the use of equality cases for cycle complements. L-sky’s work in Open Math Agents pull request 302905 establishes genus three at order ten. From order eight it attains the Euler bound for residues zero, four, five, eight and nine modulo twelve, and for orders twelve times a positive integer plus one when that integer is not divisible by three. These proofs cover exactly eleven entries of the table, at orders 8, 9, 10, 12, 13, 16, 17, 20, 21, 24 and 25.",
+    "revision": "7d4152383935d4e514ef79b33204c26b542a48d4",
+    "sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44"
+  },
+  "source_digest": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44",
+  "sources": {
+    "README.md": {
+      "sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Data.Rat.Floor\n\ndef pathCoEdge {n : ℕ} (i j : Fin n) : Prop :=\n  i.val + 1 < j.val ∨ j.val + 1 < i.val\n\nabbrev pathCoArc (n : ℕ) := {d : Fin n × Fin n // pathCoEdge d.1 d.2}\n\ndef pathCoRotation (n : ℕ) (s : Fin n → Equiv.Perm (Fin n)) : Prop :=\n  (∀ v u, ¬ pathCoEdge v u → s v u = u) ∧\n  ∀ v u w, pathCoEdge v u → pathCoEdge v w → (s v).SameCycle u w\n\nnoncomputable def pathCoFaces (n : ℕ) (s : Fin n → Equiv.Perm (Fin n)) : ℕ :=\n  Nat.card (Quot (fun d e : pathCoArc n => e.val = (d.val.2, s d.val.2 d.val.1))) +\n    Nat.card {v : Fin n // ∀ u : Fin n, ¬ pathCoEdge v u}\n\ndef pathCoRealizes (n g : ℕ) : Prop :=\n  ∃ s : Fin n → Equiv.Perm (Fin n), pathCoRotation n s ∧\n    2 * (n : ℤ) - (Nat.card (pathCoArc n) : ℤ) + 2 * (pathCoFaces n s : ℤ) =\n      4 * (Nat.card (Quot (@pathCoEdge n)) : ℤ) - 4 * (g : ℤ)\n\ndef pathCoMinimum (n g : ℕ) : Prop :=\n  pathCoRealizes n g ∧ ∀ h : ℕ, pathCoRealizes n h → g ≤ h\n\ndef pathCoEuler (n : ℕ) : ℤ := ⌈(((n : ℚ) ^ 2 - 9 * n + 14) / 12)⌉\n\ndef wishpool_target_prop : Prop :=\n  ∃ gs : Fin 25 → ℕ,\n    List.ofFn gs = [0,0,0,0,0,0,1,1,2,3,3,5,6,7,9,11,13,15,17,20,23,25,28,32,35] ∧\n    ∀ k : Fin 25, let n := k.val + 1\n                  pathCoMinimum n (gs k) ∧\n                  ((gs k : ℤ) ≠ pathCoEuler n ↔ n ∈ [1, 7, 10])\n",
+    "state": "preparing",
+    "target_digest": "de2f079a16c229e894128acb4773860a1a2d1306214fd1b5d01cf6892513ea8b"
+  },
+  "target_id": "proposition"
+}

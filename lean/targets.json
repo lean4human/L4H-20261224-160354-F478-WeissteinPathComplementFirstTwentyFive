@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "de2f079a16c229e894128acb4773860a1a2d1306214fd1b5d01cf6892513ea8b",
-      "source": {
-        "revision": "7d4152383935d4e514ef79b33204c26b542a48d4",
-        "path": "README.md",
-        "sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44",
-        "authors": [
-          "Eric W. Weisstein"
-        ],
-        "locator": "OEIS A393289, revision 27, lines 2 to 4, the twenty-five genera and the comparison with the ceiling expression",
-        "prior_credit": "Eric W. Weisstein supplied the table and its extension. He reports exact computations and the use of equality cases for cycle complements. L-sky’s work in Open Math Agents pull request 302905 establishes genus three at order ten. From order eight it attains the Euler bound for residues zero, four, five, eight and nine modulo twelve, and for orders twelve times a positive integer plus one when that integer is not divisible by three. These proofs cover exactly eleven entries of the table, at orders 8, 9, 10, 12, 13, 16, 17, 20, 21, 24 and 25."
-      },
       "reading": {
         "en": {
           "statement": "Let $G_n$ have vertices $1,\\ldots,n$, with $i$ and $j$ adjacent exactly when $|i-j|>1$. Thus $G_n$ is obtained from $K_n$ by deleting the edges of a spanning path. Write $a(n)$ for the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(1),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,0,0,1,1,2,3,3,5,6)$\n\n$(7,9,11,13,15,17,20,23,25,28,32,35)$.\n\nPut $B(n)=\\left\\lceil\\frac{n^2-9n+14}{12}\\right\\rceil$. For $1\\le n\\le25$ the values $a(n)$ and $B(n)$ differ exactly at $n=1,7,10$.",
@@ -35,7 +23,43 @@
           "title": "路径补图的前二十五个可定向亏格",
           "value": "有限记录包含小阶不连通图。一阶时只与取整表达式作数值比较，该表达式在这里不是有效下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+        "correspondence": {
+          "conclusion": "The whole ordered list and the exact three failures of equality in that range.",
+          "correspondence": "A zero-based label shifts both ends by one, preserving their distance. A permutation at each vertex fixes nonneighbors and puts all neighbors in one orbit, allowing a singleton. Turning from an incoming edge to its successor traces face orbits. An isolated vertex contributes one face. The adjacency quotient counts components. Summing Euler characteristics componentwise gives twice the vertex count minus the dart count plus twice the face count equal to four times the component count minus four times the total genus. The minimum requires attainment and comparison to every attainable value. The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+          "definitions": "Use the ordinary simple path on $n$ vertices. The surface is orientable, with genus $0$ for the sphere. The endpoints of the path are not joined by a further deleted edge.",
+          "hypotheses": "Orders one through twenty-five inclusive.",
+          "reviewer": "site-review-mq5wCDC4zUU6zKcjQbHWgcU6rRWYzygaIKWyxtFV14I",
+          "scope": "The table starts at one and ends at twenty-five. Orders one through three have isolated vertices. The ceiling at one is one, while the genus is zero.",
+          "source_statement": "Let $G_n$ have vertices $1,\\ldots,n$, with $i$ and $j$ adjacent exactly when $|i-j|>1$. Thus $G_n$ is obtained from $K_n$ by deleting the edges of a spanning path. Write $a(n)$ for the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(1),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,0,0,1,1,2,3,3,5,6)$\n\n$(7,9,11,13,15,17,20,23,25,28,32,35)$.\n\nPut $B(n)=\\left\\lceil\\frac{n^2-9n+14}{12}\\right\\rceil$. For $1\\le n\\le25$ the values $a(n)$ and $B(n)$ differ exactly at $n=1,7,10$."
+        },
+        "dependencies": "Finite permutations, cycle orbits, connected components, Euler characteristic and rational ceilings.",
+        "domains": "Use the ordinary simple path on $n$ vertices. The surface is orientable, with genus $0$ for the sphere. The endpoints of the path are not joined by a further deleted edge.",
+        "evidence": {
+          "audit_sha256": "716b753cf10ccb798d9fa6b60bdc02c7aee365f2f1d4f7068bacbfc9e52842e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe7e76f4304c92f8dab2343924b81e2b0cf00921a55fad13f9de65b07a5a65d6"
+        },
+        "nonvacuity": "Order two has two isolated vertices and genus zero. At order seven the genus is one and the ceiling is zero.",
+        "preparer": "site-publication-7d4152383935d4e514ef79b33204c26b542a48d4",
+        "reviewer": "site-review-mq5wCDC4zUU6zKcjQbHWgcU6rRWYzygaIKWyxtFV14I",
+        "source_sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44",
+        "target_digest": "de2f079a16c229e894128acb4773860a1a2d1306214fd1b5d01cf6892513ea8b"
+      },
+      "source": {
+        "authors": [
+          "Eric W. Weisstein"
+        ],
+        "locator": "OEIS A393289, revision 27, lines 2 to 4, the twenty-five genera and the comparison with the ceiling expression",
+        "path": "README.md",
+        "prior_credit": "Eric W. Weisstein supplied the table and its extension. He reports exact computations and the use of equality cases for cycle complements. L-sky’s work in Open Math Agents pull request 302905 establishes genus three at order ten. From order eight it attains the Euler bound for residues zero, four, five, eight and nine modulo twelve, and for orders twelve times a positive integer plus one when that integer is not divisible by three. These proofs cover exactly eleven entries of the table, at orders 8, 9, 10, 12, 13, 16, 17, 20, 21, 24 and 25.",
+        "revision": "7d4152383935d4e514ef79b33204c26b542a48d4",
+        "sha256": "671896aeaa984f08b283d8b5903c149646eb584ec87f3823c415c4b9e9f71e44"
+      },
+      "state": "ready",
+      "target_digest": "de2f079a16c229e894128acb4773860a1a2d1306214fd1b5d01cf6892513ea8b"
     }
   }
 }
